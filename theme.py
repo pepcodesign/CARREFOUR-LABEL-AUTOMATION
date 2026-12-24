@@ -2,7 +2,7 @@
 theme.py
 Loads static/css/style.css (same design system as plate_planner_app) so
 this app matches it visually — dark/light mode, Inter font, card layout.
-Also handles the PEPCO logo (logo.svg, repo root) shown on the login page
+Also handles the Carrefour logo (logo.svg, repo root) shown on the login page
 and the main app header.
 """
 import os
@@ -32,7 +32,7 @@ def _logo_data_uri() -> str | None:
 
 def main_header(title: str, subtitle: str = ""):
     """Matches the .main-header / .card-title classes from style.css.
-    Shows the PEPCO logo above the title if logo.svg exists at repo root."""
+    Shows the Carrefour logo above the title if logo.svg exists at repo root."""
     logo_uri = _logo_data_uri()
     logo_html = f'<img src="{logo_uri}" style="height:56px; margin-bottom:10px;" />' if logo_uri else ""
     st.markdown(
@@ -55,7 +55,7 @@ def render_badge(text: str, muted: bool = False) -> None:
         theme.render_badge("KVI Size Sticker")
         theme.render_badge("Coming soon", muted=True)
     """
-    cls = "pepco-badge muted" if muted else "pepco-badge"
+    cls = "Carrefour-badge muted" if muted else "Carrefour-badge"
     st.markdown(f'<span class="{cls}">{text}</span>', unsafe_allow_html=True)
 
 
@@ -70,8 +70,8 @@ def render_steps(current_step: int, total_steps: int = 3) -> None:
     circles = ""
     for i in range(1, total_steps + 1):
         active_cls = " active" if i == current_step else ""
-        circles += f'<span class="pepco-step-circle{active_cls}">{i}</span>'
-    st.markdown(f'<div class="pepco-steps">{circles}</div>', unsafe_allow_html=True)
+        circles += f'<span class="Carrefour-step-circle{active_cls}">{i}</span>'
+    st.markdown(f'<div class="Carrefour-steps">{circles}</div>', unsafe_allow_html=True)
 
 
 def render_progress_tabs(current_step: int, labels: list[str]) -> None:
@@ -85,8 +85,8 @@ def render_progress_tabs(current_step: int, labels: list[str]) -> None:
     tabs_html = ""
     for i, label in enumerate(labels, start=1):
         active_cls = " active" if i == current_step else ""
-        tabs_html += f'<div class="pepco-tab{active_cls}">{i}. {label}</div>'
-    st.markdown(f'<div class="pepco-tabs">{tabs_html}</div>', unsafe_allow_html=True)
+        tabs_html += f'<div class="Carrefour-tab{active_cls}">{i}. {label}</div>'
+    st.markdown(f'<div class="Carrefour-tabs">{tabs_html}</div>', unsafe_allow_html=True)
 
 
 def render_stage_line(current_step: int, labels: list[str]) -> None:
@@ -102,15 +102,15 @@ def render_stage_line(current_step: int, labels: list[str]) -> None:
     dots = ""
     for i in range(1, total + 1):
         state = "done" if i < current_step else ("current" if i == current_step else "")
-        dots += f'<span class="pepco-dot {state}"></span>'
+        dots += f'<span class="Carrefour-dot {state}"></span>'
         if i < total:
             line_state = "done" if i < current_step else ""
-            dots += f'<span class="pepco-dot-line {line_state}"></span>'
+            dots += f'<span class="Carrefour-dot-line {line_state}"></span>'
     label = labels[current_step - 1]
     st.markdown(
-        f'<div class="pepco-stage-line">'
-        f'<span class="pepco-dots">{dots}</span>'
-        f'<span class="pepco-stage-text">Step {current_step} of {total} — {label}</span>'
+        f'<div class="Carrefour-stage-line">'
+        f'<span class="Carrefour-dots">{dots}</span>'
+        f'<span class="Carrefour-stage-text">Step {current_step} of {total} — {label}</span>'
         f'</div>',
         unsafe_allow_html=True,
     )
@@ -125,7 +125,7 @@ def render_stage_banner(current_step: int, labels: list[str]) -> None:
     """
     label = labels[current_step - 1]
     st.markdown(
-        f'<div class="pepco-stage-banner">{current_step}. {label}</div>',
+        f'<div class="Carrefour-stage-banner">{current_step}. {label}</div>',
         unsafe_allow_html=True,
     )
 
@@ -141,7 +141,7 @@ def render_section_row(label: str, badge_text: str = None, muted_badge: bool = F
     """
     badge_html = ""
     if badge_text:
-        cls = "pepco-badge muted" if muted_badge else "pepco-badge"
+        cls = "Carrefour-badge muted" if muted_badge else "Carrefour-badge"
         badge_html = f'<span class="{cls}">{badge_text}</span>'
     st.markdown(
         f'<div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">'
