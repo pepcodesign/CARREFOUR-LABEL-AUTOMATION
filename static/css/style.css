@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 /* ============================================================
-   PEPCO Label Automation — Monochrome Emboss / Deboss Theme
+   Carrefour Label Automation — Monochrome Emboss / Deboss Theme
    One clean file (replaces old indigo theme + v1/v2/v3 patches)
 
    EMBOSS (উঁচু)  = header, card, login box, expander, button
@@ -297,7 +297,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--text) !importa
    ============================================================ */
 
 /* Badge */
-.pepco-badge {
+.Carrefour-badge {
   display: inline-block;
   font-size: 11px;
   font-weight: 500;
@@ -309,54 +309,54 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--text) !importa
   color: var(--text) !important;
   box-shadow: var(--inset);
 }
-.pepco-badge.muted { color: var(--muted) !important; }
+.Carrefour-badge.muted { color: var(--muted) !important; }
 
 /* Step circles (render_steps) */
-.pepco-steps { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 14px; }
-.pepco-step-circle {
+.Carrefour-steps { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 14px; }
+.Carrefour-step-circle {
   width: 26px; height: 26px; border-radius: 50%;
   font-size: 11px;
   display: flex; align-items: center; justify-content: center;
   background: var(--well); color: var(--muted);
   border: none !important; box-shadow: var(--inset);
 }
-.pepco-step-circle.active {
+.Carrefour-step-circle.active {
   background: var(--btn-bg) !important;
   color: var(--btn-fg) !important;
   box-shadow: var(--raise-sm);
 }
 
 /* Pill tabs (render_progress_tabs) */
-.pepco-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-.pepco-tab {
+.Carrefour-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.Carrefour-tab {
   flex: 1; min-width: 140px; text-align: center;
   padding: 10px 14px; border-radius: 12px;
   font-size: 13px; font-weight: 500;
   background: var(--well); color: var(--muted);
   box-shadow: var(--inset);
 }
-.pepco-tab.active {
+.Carrefour-tab.active {
   background: var(--face); color: var(--text); font-weight: 600;
   box-shadow: var(--raise-sm);
 }
 
 /* Compact stage line (render_stage_line) */
-.pepco-stage-line { display: flex; align-items: center; gap: 12px; margin: 6px 0 14px; }
-.pepco-dots { display: flex; align-items: center; gap: 6px; }
-.pepco-dot {
+.Carrefour-stage-line { display: flex; align-items: center; gap: 12px; margin: 6px 0 14px; }
+.Carrefour-dots { display: flex; align-items: center; gap: 6px; }
+.Carrefour-dot {
   display: inline-block; width: 10px; height: 10px; border-radius: 50%;
   background: var(--well); box-shadow: var(--inset);
 }
-.pepco-dot.current, .pepco-dot.done { background: var(--btn-bg); box-shadow: var(--raise-sm); }
-.pepco-dot-line { display: inline-block; width: 22px; height: 2px; background: var(--line); }
-.pepco-dot-line.done { background: var(--muted); }
-.pepco-stage-text {
+.Carrefour-dot.current, .Carrefour-dot.done { background: var(--btn-bg); box-shadow: var(--raise-sm); }
+.Carrefour-dot-line { display: inline-block; width: 22px; height: 2px; background: var(--line); }
+.Carrefour-dot-line.done { background: var(--muted); }
+.Carrefour-stage-text {
   font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
   color: var(--muted) !important;
 }
 
 /* Big stage banner (render_stage_banner) */
-.pepco-stage-banner {
+.Carrefour-stage-banner {
   width: 100%; text-align: center;
   padding: 18px 16px; margin: 18px 0 14px;
   border-radius: 16px;
