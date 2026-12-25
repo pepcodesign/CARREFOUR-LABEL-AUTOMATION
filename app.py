@@ -1,10 +1,12 @@
-from datetime import date
+from datetime import datetime, timedelta, timezone
 import pymupdf as fitz
 import streamlit as st
 import auth
 import theme
 from extractor.excel_extractor import read_excel
 from labels import tag_pad
+
+BD_TIME = timezone(timedelta(hours=6))  # server runs on UTC
 
 st.set_page_config(page_title="Carrefour Label Automation", layout="wide")
 theme.load_css()
@@ -23,14 +25,20 @@ except ValueError as e:
     st.stop()
 
 data = st.data_editor(data, use_container_width=True, key=f"edit_{file.file_id}").fillna("")
-c1, c2, c3 = st.columns(3)
 info = {
-    "buyer": c1.text_input("Buyer", "Carrefour"),
-    "designer": c2.text_input("Designer", auth.get_display_name()),
-    "date": c3.date_input("Date", date.today()).strftime("%d-%m-%Y"),
+    "buyer": "Carrefour",
+    "designer": auth.get_display_name(),
+    "date": datetime.now(BD_TIME).strftime("%d-%m-%Y"),
 }
 
-if st.button("Generate Tag Pad", type="primary"):
+left, right = st.columns(2)
+layout_clicked = left.button("Layout Generate", type="primary", use_container_width=True)
+plate_clicked = right.button("Plate Generate", use_container_width=True)
+
+if plate_clicked:
+    st.info("Plate Generate is coming soon.")
+
+if layout_clicked:
     try:
         with tag_pad.generate_batch(data, info) as doc:
             pdf = doc.tobytes(garbage=4, deflate=True)
@@ -42,4 +50,3 @@ if st.button("Generate Tag Pad", type="primary"):
         st.success(f"{doc.page_count} pad page(s) ready.")
         st.download_button("Download PDF", pdf, f"Carrefour_{po}_Tag_Pad.pdf", "application/pdf")
         st.image(doc[0].get_pixmap(dpi=130).tobytes("png"), caption="Page 1 preview")
-
