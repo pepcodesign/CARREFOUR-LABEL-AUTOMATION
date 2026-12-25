@@ -1,0 +1,49 @@
+{
+  "_note": "Unit = pt. y = baseline from top; smaller y moves up.",
+  "center_x": 54.11,
+  "two_line_shift": 13.95,
+  "size_row": {
+    "row1_y": 42.18,
+    "row2_y": 57.44,
+    "font_size": 7,
+    "selected_size": 10,
+    "scale_x": 0.95,
+    "gap_one_line": 4.2,
+    "gap_two_line": 6
+  },
+  "implantation": {
+    "x": 16.55,
+    "y": 71.28,
+    "size": 5
+  },
+  "barcode": {
+    "x": 16.55,
+    "y": 73.76,
+    "width": 75.12,
+    "height": 17.01
+  },
+  "barcode_number": {
+    "y": 95.77,
+    "size": 5
+  },
+  "reference": {
+    "y": 103.08,
+    "style_size": 7,
+    "other_size": 5,
+    "max_width": 98
+  },
+  "designation": {
+    "y1": 110.01,
+    "y2": 116.01,
+    "size": 5,
+    "max_width": 96
+  },
+  "oeko_tex": {
+    "rect": [
+      21.66,
+      180.01,
+      86.15,
+      214.61
+    ]
+  }
+}
