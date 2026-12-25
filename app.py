@@ -1,11 +1,17 @@
 from datetime import date
 import pymupdf as fitz
 import streamlit as st
+import auth
+import theme
 from extractor.excel_extractor import read_excel
 from labels import tag_pad
 
 st.set_page_config(page_title="Carrefour Label Automation", layout="wide")
-st.title("Carrefour Label Automation")
+theme.load_css()
+if not auth.check_login():
+    st.stop()
+auth.logout_button()
+theme.main_header("Carrefour Label Automation")
 
 file = st.file_uploader("Upload order Excel", type=["xlsx"])
 if not file:
@@ -20,7 +26,7 @@ data = st.data_editor(data, use_container_width=True, key=f"edit_{file.file_id}"
 c1, c2, c3 = st.columns(3)
 info = {
     "buyer": c1.text_input("Buyer", "Carrefour"),
-    "designer": c2.text_input("Designer", "Mr. Ovi"),
+    "designer": c2.text_input("Designer", auth.get_display_name()),
     "date": c3.date_input("Date", date.today()).strftime("%d-%m-%Y"),
 }
 
