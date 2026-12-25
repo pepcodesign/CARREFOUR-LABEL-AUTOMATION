@@ -1,5 +1,6 @@
 """Shared drawing helpers (PyMuPDF). Fonts are embedded in full (no subsetting)
 so the text stays editable in Illustrator."""
+import json
 from pathlib import Path
 import pymupdf as fitz
 
@@ -7,6 +8,10 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "templates" / "Tag"
 BLACK = (0, 0, 0, 1)      # CMYK K100
 WHITE = (0, 0, 0, 0)
+
+def load_config(name):
+    return json.loads((ROOT / "config" / f"{name}_mapping.json").read_text(encoding="utf-8"))
+
 
 FONT_FILES = {
     "semi": ROOT / "fonts" / "Barlow-SemiBold.ttf",
